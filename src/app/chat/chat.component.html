@@ -1,0 +1,29 @@
+<div class="chat-container">
+  <div class="chat-header">
+    <span class="icon">✨</span>
+    <h2>Ask DIKSHA</h2>
+  </div>
+
+  <div class="chat-window" #chatWindow>
+    <div *ngFor="let msg of messages" [ngClass]="msg.role">
+      <div class="message">{{ msg.content }}</div>
+    </div>
+
+    <div *ngIf="loading" class="loading">Typing...</div>
+  </div>
+
+  <div class="chat-input">
+    <input
+      type="text"
+      [(ngModel)]="userInput"
+      placeholder="Type or speak..."
+      (keyup.enter)="sendMessage()"
+    />
+    <button class="mic-btn" (click)="startListening()" [disabled]="listening">
+      🎤
+    </button>
+    <button (click)="sendMessage()">➤</button>
+  </div>
+
+  <audio #audioPlayer></audio>
+</div>
